@@ -1,0 +1,19 @@
+[package]
+name = "tuf-rustlang"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+thiserror = { version = "2.0" }
+
+tuf = { path = "../../rust-tuf/tuf" }
+
+ed25519-dalek = { version = "2.2", features = ["rand_core"], optional = true }
+rand_core = { version = "0.6.4", features = ["getrandom"], optional = true }
+hyper = { version = "0.14.32" }
+url = { version = "2" }
+
+[features]
+default = ["server", "client"]
+server = ["ed25519-dalek", "rand_core"]
+client = []
